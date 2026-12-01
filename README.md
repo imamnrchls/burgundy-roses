@@ -59,3 +59,13 @@ python -m http.server 8080
 ```
 
 Buka `http://localhost:8080/?to=Bapak+Budi+Santoso+%26+Keluarga` di browser. Langsung siap deploy ke Vercel, Netlify, atau GitHub Pages tanpa proses *build*.
+
+## Layar Ucapan Bertema (`C:/Program Files/Git/layar/`)
+
+Layar proyektor untuk hari acara, bertema Burgundy Roses (krem dan marun, mawar, segel lilin bermawar). Mesinnya dipakai bersama dari buku tamu Lembar Kabar (`vendor/guestbook-layar.js`); tampilannya ada di `layar/`.
+
+- Alamat: `C:/Program Files/Git/layar/`. Membaca blok `guestbook` di `data/invitation.js` yang sama dengan undangan. Acara perlu fitur **Layar ucapan** (`layar`) menyala.
+- Dua tampilan: `spotlight` (satu ucapan besar, bawaan) dan `wall` (dinding 3x3 ucapan terbaru). Pilih lewat `?mode=wall` atau `?wall`. Papan ketik: `F` layar penuh, `M` ganti tampilan, `Spasi` ucapan berikutnya.
+- Pratinjau tanpa server: `C:/Program Files/Git/layar/?demo` memutar umpan contoh. Tanpa blok `guestbook`, layar juga masuk mode demo. Alamat menerima `?poll=` dan `?dwell=` (milidetik).
+- Pasang di dasbor buku tamu: **Pengaturan > Alamat layar ucapan bertema** isi `https://DOMAIN-UNDANGANC:/Program Files/Git/layar/`. Tombol "Layar ucapan" di tab Ringkasan lalu membuka layar ini.
+- `vendor/guestbook-layar.js` (dan `.d.ts`) adalah salinan byte-identik dari `public/embed/` repo `lembar-digital-guestbook` (commit `f42b24a`); jangan diedit, timpa bila mesin diperbarui.
