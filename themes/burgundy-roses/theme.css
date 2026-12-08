@@ -621,7 +621,8 @@ body.lk-opened .br-hero-petals span {
 .pf-name-second {
   display: inline-block;
   max-width: 100%;
-  overflow-wrap: anywhere;
+  /* A name never breaks mid-word; theme.js shrinks the heading until the longest name fits. */
+  white-space: nowrap;
 }
 
 .pf-cover-date {
@@ -958,7 +959,8 @@ body:not(.lk-opened) .pf-hero-names {
 [data-theme="burgundy-roses"] #pf-hero-names .pf-name-second {
   display: inline-block;
   max-width: 100%;
-  overflow-wrap: anywhere;
+  /* A name never breaks mid-word; theme.js shrinks the heading until the longest name fits. */
+  white-space: nowrap;
 }
 
 [data-theme="burgundy-roses"] #pf-hero-names .pf-hero-amp,
