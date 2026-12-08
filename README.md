@@ -32,10 +32,25 @@ Buka [`data/invitation.js`](data/invitation.js) dan sesuaikan properti di dalam 
 - **`?a=NamaPria`** & **`?b=NamaWanita`**: Mengganti nama panggilan mempelai secara dinamis sekaligus memperbarui monogram inisial.
 - **`/kirim` (`kirim.html`) & `/wa` (`wa.html`)**: Alat bantu membuat tautan personal dan pesan WhatsApp otomatis untuk daftar tamu.
 
-## Mode RSVP: Lokal vs Google Apps Script
+## Mode RSVP: Lokal, Google Apps Script, atau Buku Tamu Lembar Kabar
 
 - **Mode Lokal (Default)**: Saat `rsvp_endpoint` bernilai `""`, konfirmasi kehadiran dan ucapan tersimpan di `localStorage` browser tamu.
 - **Mode Google Apps Script**: Pasang `apps-script.gs` sebagai Web App di Google Sheets, lalu masukkan URL `/exec` ke `rsvp_endpoint` di `data/invitation.js`.
+- **Mode Buku Tamu Lembar Kabar**: Isi blok `guestbook` di `data/invitation.js` (lihat di bawah). Bila `url` dan `anonKey` terisi, mode ini dipakai dan `rsvp_endpoint` diabaikan.
+
+## Integrasi Buku Tamu Lembar Kabar
+
+Dengan blok `guestbook`, ucapan dan RSVP tersimpan di buku tamu acara (Supabase), sehingga semua tamu melihat daftar yang sama, mempelai bisa memoderasi dan mengekspornya, dan tamu yang datang bisa check-in di kiosk dengan QR.
+
+```js
+guestbook: { url: "https://PROYEK.supabase.co", anonKey: "ANON_KEY", slug: "alya-rafa", appUrl: "https://bukutamu.lembarkabar.web.id" }
+```
+
+Salin nilainya dari dasbor buku tamu, **Pengaturan > Integrasi undangan**. Acara perlu fitur `embed` (dan `rsvp` untuk konfirmasi kehadiran). `anonKey` adalah kunci publik Supabase yang memang boleh tampil di halaman. `slug` bawaannya `slug` di `data/invitation.js`. Isi `appUrl` agar QR memuat tautan `/<slug>/u/<kode>`.
+
+- **Tautan personal**: bila `?to=` berbentuk kode tamu (6 atau 8 karakter; tab *QR undangan* di dasbor), sampul menyapa tamu dengan namanya, nama terisi otomatis, jumlah tamu dibatasi jatahnya, ucapan ditautkan ke kodenya, dan muncul kartu **Kode check-in** berisi QR untuk meja penerima tamu (kartu hanya tampil bila paket acara menyertakan QR). Kode tak dikenal dan nama biasa (mis. `?to=Bapak+Surya`) disapa seperti biasa.
+- Di mode ini ucapan wajib diisi, pilihan "Masih Ragu" disembunyikan (buku tamu hanya mengenal hadir atau tidak hadir), dan daftar ucapan menyegarkan diri tiap 30 detik. Bila acara belum mulai, sudah selesai, diarsipkan, atau fiturnya mati, formulir diganti kalimat singkat.
+- Halaman harus dibuka lewat `http(s)` (bukan `file://`) karena klien dimuat sebagai modul. Berkas di `vendor/` (`guestbook-client.js`, `qrcode.mjs`) disajikan dari repo ini dan salinan byte-identik dari sumbernya; jangan diedit.
 
 ## Pratinjau Lokal
 
@@ -44,3 +59,13 @@ python -m http.server 8080
 ```
 
 Buka `http://localhost:8080/?to=Bapak+Budi+Santoso+%26+Keluarga` di browser. Langsung siap deploy ke Vercel, Netlify, atau GitHub Pages tanpa proses *build*.
+
+## Layar Ucapan Bertema (`C:/Program Files/Git/layar/`)
+
+Layar proyektor untuk hari acara, bertema Burgundy Roses (krem dan marun, mawar, segel lilin bermawar). Mesinnya dipakai bersama dari buku tamu Lembar Kabar (`vendor/guestbook-layar.js`); tampilannya ada di `layar/`.
+
+- Alamat: `C:/Program Files/Git/layar/`. Membaca blok `guestbook` di `data/invitation.js` yang sama dengan undangan. Acara perlu fitur **Layar ucapan** (`layar`) menyala.
+- Dua tampilan: `spotlight` (satu ucapan besar, bawaan) dan `wall` (dinding 3x3 ucapan terbaru). Pilih lewat `?mode=wall` atau `?wall`. Papan ketik: `F` layar penuh, `M` ganti tampilan, `Spasi` ucapan berikutnya.
+- Pratinjau tanpa server: `C:/Program Files/Git/layar/?demo` memutar umpan contoh. Tanpa blok `guestbook`, layar juga masuk mode demo. Alamat menerima `?poll=` dan `?dwell=` (milidetik).
+- Pasang di dasbor buku tamu: **Pengaturan > Alamat layar ucapan bertema** isi `https://DOMAIN-UNDANGANC:/Program Files/Git/layar/`. Tombol "Layar ucapan" di tab Ringkasan lalu membuka layar ini.
+- `vendor/guestbook-layar.js` (dan `.d.ts`) adalah salinan byte-identik dari `public/embed/` repo `lembar-digital-guestbook` (commit `f42b24a`); jangan diedit, timpa bila mesin diperbarui.

@@ -4119,3 +4119,53 @@ body.lk-opened .pf-hero .pf-hero-actions {
     animation: none;
   }
 }
+
+[data-theme="burgundy-roses"] .lk-wishes-stat--ucapan .lk-wishes-stat-num {
+  color: var(--accent-gold);
+}
+
+/* Buku tamu: catatan keadaan + kartu check-in (kertas gading ber-bingkai emas) */
+[data-theme="burgundy-roses"] .lk-gb-note {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+[data-theme="burgundy-roses"] .lk-checkin {
+  background-color: var(--bg-cream-soft);
+  background-image: var(--pf-paper-grain);
+  border: 1px solid rgba(184, 148, 88, 0.56);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 4px var(--bg-parchment),
+    inset 0 0 0 5px rgba(184, 148, 88, 0.3),
+    0 10px 24px rgba(46, 5, 14, 0.08);
+  padding: 22px 22px;
+}
+
+[data-theme="burgundy-roses"] .lk-checkin-qr {
+  border: 1px solid var(--border-hairline);
+}
+
+[data-theme="burgundy-roses"] .lk-checkin-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--bg-burgundy);
+}
+
+[data-theme="burgundy-roses"] .lk-checkin-code {
+  color: var(--bg-burgundy-mid);
+}
+
+[data-theme="burgundy-roses"] .lk-checkin-note {
+  color: var(--ink-muted);
+}
+
+@media (max-width: 380px) {
+  [data-theme="burgundy-roses"] .lk-checkin {
+    flex-direction: column;
+    text-align: center;
+  }
+}
