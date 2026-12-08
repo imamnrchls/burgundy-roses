@@ -462,12 +462,57 @@
       splitLetters(heroNames);
     }
 
-    // 2. Refined Hero Kinetic Layers: Drifting Rose Petals & Subtle Golden Dust Motes
+    // 2. Refined Hero Ambient Layers: Glasshouse Sunlight, Champagne Gold Motes & Outer-Margin Petals
     var heroEl =
       scope.querySelector(".pf-hero") ||
       scope.querySelector("#pembuka") ||
       document.getElementById("pembuka");
     if (heroEl) {
+      if (!heroEl.querySelector(".br-hero-ambient")) {
+        var ambient = el("div", "br-hero-ambient");
+        ambient.setAttribute("aria-hidden", "true");
+
+        ambient.appendChild(el("span", "br-sunbeam"));
+
+        var moteSpecs = [
+          { x: "18%", y: "26%", s: "4px", dur: "12s", delay: "-2s", dx: "16px", dy: "-38px" },
+          { x: "82%", y: "22%", s: "3.5px", dur: "14s", delay: "-6s", dx: "-18px", dy: "-42px" },
+          { x: "14%", y: "62%", s: "3px", dur: "15s", delay: "-9s", dx: "22px", dy: "-48px" },
+          { x: "86%", y: "54%", s: "4.5px", dur: "13s", delay: "-4s", dx: "-14px", dy: "-36px" },
+          { x: "72%", y: "78%", s: "3.5px", dur: "16s", delay: "-11s", dx: "-20px", dy: "-44px" }
+        ];
+        moteSpecs.forEach(function (m) {
+          var mote = el("i", "br-mote");
+          mote.style.setProperty("--x", m.x);
+          mote.style.setProperty("--y", m.y);
+          mote.style.setProperty("--s", m.s);
+          mote.style.setProperty("--dur", m.dur);
+          mote.style.setProperty("--delay", m.delay);
+          mote.style.setProperty("--dx", m.dx);
+          mote.style.setProperty("--dy", m.dy);
+          ambient.appendChild(mote);
+        });
+
+        var heroPetalSpecs = [
+          { x: "11%", s: "10px", dur: "15s", delay: "-3s", drift: "26px", c: "#8B263B" },
+          { x: "86%", s: "9px", dur: "17s", delay: "-9s", drift: "-28px", c: "#B84D58" },
+          { x: "20%", s: "8px", dur: "19s", delay: "-13s", drift: "22px", c: "#D6AEB5" },
+          { x: "78%", s: "10px", dur: "16s", delay: "-6s", drift: "-22px", c: "#6E1628" }
+        ];
+        heroPetalSpecs.forEach(function (hp) {
+          var pEl = el("i", "br-hero-petal");
+          pEl.style.setProperty("--x", hp.x);
+          pEl.style.setProperty("--s", hp.s);
+          pEl.style.setProperty("--dur", hp.dur);
+          pEl.style.setProperty("--delay", hp.delay);
+          pEl.style.setProperty("--drift", hp.drift);
+          pEl.style.setProperty("--c", hp.c);
+          ambient.appendChild(pEl);
+        });
+
+        heroEl.insertBefore(ambient, heroEl.firstChild);
+      }
+
       // 3. Hero Scroll Parallax
       var depthNodes = Array.prototype.slice.call(heroEl.querySelectorAll("[data-depth]"));
       if (depthNodes.length) {
@@ -519,19 +564,34 @@
           petalsHost.appendChild(petal);
         }
       }
-      if (typeof IntersectionObserver === "function" && penutup.dataset.pfPetalObs !== "1") {
-        penutup.dataset.pfPetalObs = "1";
-        var petalObs = new IntersectionObserver(function (entries) {
+    }
+
+    // 5. Shared Viewport Observer — pause off-screen ambient animations for 60fps
+    var ambientSections = [
+      heroEl,
+      scope.querySelector("#acara") || document.getElementById("acara"),
+      scope.querySelector("#galeri") || document.getElementById("galeri"),
+      penutup
+    ].filter(Boolean);
+
+    ambientSections.forEach(function (sec) {
+      if (typeof IntersectionObserver === "function") {
+        if (sec.dataset.brAmbientObs === "1") return;
+        sec.dataset.brAmbientObs = "1";
+        var obs = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
-            penutup.classList.toggle("is-live", entry.isIntersecting);
-            penutup.classList.toggle("live", entry.isIntersecting);
+            sec.classList.toggle("is-live", entry.isIntersecting);
+            if (sec === penutup) {
+              sec.classList.toggle("live", entry.isIntersecting);
+            }
           });
         }, { threshold: 0.05 });
-        petalObs.observe(penutup);
+        obs.observe(sec);
       } else {
-        penutup.classList.add("is-live", "live");
+        sec.classList.add("is-live");
+        if (sec === penutup) sec.classList.add("live");
       }
-    }
+    });
   }
 
   document.addEventListener("lk:names-updated", function (e) {
