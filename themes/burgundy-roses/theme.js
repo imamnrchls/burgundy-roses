@@ -125,6 +125,55 @@
     });
   }
 
+  /* Long names (e.g. "Sebastian") must stay on one line: shrink each names heading until its names fit. */
+  function textWidth(node) {
+    var range = document.createRange();
+    range.selectNodeContents(node);
+    return range.getBoundingClientRect().width;
+  }
+  /* The heading can be shrink-to-fit, so measure the room its parent leaves, not the heading itself. */
+  function availableWidth(heading) {
+    var parent = heading.parentElement || heading;
+    var cs = getComputedStyle(parent);
+    return parent.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
+  }
+  function fitNameHeading(heading) {
+    heading.style.fontSize = "";
+    var size = parseFloat(getComputedStyle(heading).fontSize);
+    var names = heading.querySelectorAll(".pf-name-first, .pf-name-second");
+    for (var n = 0; n < 14 && size > 20; n++) {
+      var over = false;
+      for (var i = 0; i < names.length; i++) {
+        if (textWidth(names[i]) > availableWidth(heading) * 0.94) over = true;
+      }
+      if (!over) break;
+      size = Math.floor(size * 0.92);
+      heading.style.fontSize = size + "px";
+    }
+  }
+  function fitHeroNames() {
+    document.querySelectorAll("[data-pf-names]").forEach(fitNameHeading);
+  }
+  window.addEventListener("resize", fitHeroNames);
+  /* Names can be set after load (preview names, RSVP link) and the script font loads late: refit on both. */
+  var fitQueued = false;
+  function queueFit() {
+    if (fitQueued) return;
+    fitQueued = true;
+    requestAnimationFrame(function () { fitQueued = false; fitHeroNames(); });
+  }
+  window.addEventListener("load", queueFit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueFit);
+  if (window.MutationObserver) {
+    new MutationObserver(function (records) {
+      for (var i = 0; i < records.length; i++) {
+        var t = records[i].target;
+        var node = t.nodeType === 1 ? t : t.parentElement;
+        if (node && node.closest && node.closest("[data-pf-names]") && !(records[i].attributeName === "style")) { queueFit(); return; }
+      }
+    }).observe(document.documentElement, { subtree: true, childList: true, characterData: true });
+  }
+
   function updateAllCoupleNames(detail) {
     var first = (detail && detail.wanita) || "Alya";
     var second = (detail && detail.pria) || "Rafa";
@@ -145,6 +194,8 @@
       delete heroNames.dataset.pfSplit;
       splitLetters(heroNames);
     }
+    fitHeroNames();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeroNames);
   }
 
   /* ---------- Ornaments (Unified Bespoke Watercolor & Artisanal Stationery Media) ---------- */
