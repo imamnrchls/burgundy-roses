@@ -3811,6 +3811,19 @@ body.lk-opened .pf-hero .pf-hero-actions {
  * Botanical Breeze Sway, Champagne Motes & Candlelight Velvet Glow
  * GPU-composited (transform & opacity only), paused off-screen via .is-live.
  * ========================================================================== */
+@keyframes br-portrait-emerge {
+  0% {
+    opacity: 0;
+    transform: scale(1.09) translate3d(0, 1.2%, 0);
+    filter: sepia(0.55) blur(8px);
+  }
+  100% {
+    opacity: 0.13;
+    transform: scale(1.01) translate3d(0, 0, 0);
+    filter: sepia(0.32) blur(0px);
+  }
+}
+
 @keyframes br-portrait-breathe {
   0% {
     transform: scale(1.01) translate3d(0, 0, 0);
@@ -4005,13 +4018,21 @@ body.lk-opened .pf-hero .pf-hero-actions {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  [data-theme="burgundy-roses"] body:not(.lk-opened) .pf-botanical-scene--hero .br-stationery-portrait {
+    opacity: 0;
+    transform: scale(1.09) translate3d(0, 1.2%, 0);
+    filter: sepia(0.55) blur(8px);
+  }
+
   [data-theme="burgundy-roses"] body.lk-opened .pf-botanical-scene--hero .br-stationery-portrait {
-    animation: br-portrait-breathe 22s ease-in-out infinite alternate;
-    animation-play-state: paused;
+    animation:
+      br-portrait-emerge 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both,
+      br-portrait-breathe 22s ease-in-out 2.2s infinite alternate;
+    animation-play-state: running, paused;
   }
 
   [data-theme="burgundy-roses"] body.lk-opened #pembuka.is-live .br-stationery-portrait {
-    animation-play-state: running;
+    animation-play-state: running, running;
   }
 
   [data-theme="burgundy-roses"] body.lk-opened .br-sunbeam {
@@ -4085,7 +4106,13 @@ body.lk-opened .pf-hero .pf-hero-actions {
     display: none;
   }
 
-  [data-theme="burgundy-roses"] .pf-botanical-scene--hero .br-stationery-portrait,
+  [data-theme="burgundy-roses"] .pf-botanical-scene--hero .br-stationery-portrait {
+    opacity: 0.13;
+    transform: none;
+    filter: sepia(0.32);
+    animation: none;
+  }
+
   [data-theme="burgundy-roses"] .pf-botanical-scene--aside .br-stationery-floral,
   [data-theme="burgundy-roses"] #acara::before,
   [data-theme="burgundy-roses"] #galeri::before {
