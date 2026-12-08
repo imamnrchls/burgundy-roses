@@ -1208,32 +1208,73 @@
     }
 
     if (sharedVenue) {
-      const location = el("section", "pf-event-location");
+      const location = el("section", "pf-event-location loc-card");
       location.id = "lokasi-acara";
       location.tabIndex = -1;
       location.setAttribute("data-reveal", "rise");
 
+      const medallion = el("span", "loc-medallion");
+      medallion.setAttribute("aria-hidden", "true");
+      medallion.append(ICONS.pin());
+
+      const kicker = el("p", "loc-kicker", "The Venue");
       const heading = el("h3", "pf-event-location-title", "Lokasi Acara");
       heading.id = "lokasi-acara-title";
       location.setAttribute("aria-labelledby", heading.id);
+      location.append(medallion, kicker, heading);
 
       const source = String(data.villa_ilustrasi || "").trim();
       if (source) {
-        const figure = el("figure", "pf-villa-figure");
-        const image = el("img", "pf-villa-img");
+        const figure = el("figure", "pf-villa-figure loc-figure");
+        const frame = el("div", "loc-arch-frame");
+        const image = el("img", "pf-villa-img loc-villa-img");
         setImageWithSvgFallback(image, source, () => { figure.hidden = true; });
-        image.alt = data.villa_caption || sharedVenue.name || "Lokasi acara";
+        const captionRaw = String(data.villa_caption || "").trim();
+        image.alt = captionRaw || sharedVenue.name || "Lokasi acara";
         image.loading = "lazy";
         image.decoding = "async";
-        figure.append(image, el("figcaption", "pf-villa-caption", data.villa_caption || sharedVenue.name || "Lokasi acara"));
-        location.append(heading, figure);
-      } else {
-        location.append(heading);
+        frame.append(image);
+        figure.append(frame);
+
+        const sameAsVenue =
+          captionRaw &&
+          sharedVenue.name &&
+          captionRaw.toLowerCase() === sharedVenue.name.toLowerCase();
+        const captionText = !sameAsVenue
+          ? captionRaw
+          : String(data.kota || "").trim();
+        if (captionText) {
+          figure.append(el("figcaption", "pf-villa-caption loc-caption", captionText));
+        }
+        location.append(figure);
       }
 
-      if (sharedVenue.name) location.append(el("p", "lk-event-venue", sharedVenue.name));
-      if (sharedVenue.address) location.append(el("p", "lk-event-address", sharedVenue.address));
-      if (sharedVenue.map) location.append(eventMapLink(sharedVenue.map, labels.view_location));
+      if (sharedVenue.name) location.append(el("p", "lk-event-venue loc-venue", sharedVenue.name));
+      const rule = el("hr", "loc-rule");
+      rule.setAttribute("aria-hidden", "true");
+      location.append(rule);
+      if (sharedVenue.address) location.append(el("p", "lk-event-address loc-address", sharedVenue.address));
+
+      if (sharedVenue.map || sharedVenue.address) {
+        const actions = el("div", "loc-actions");
+        if (sharedVenue.map) {
+          const mapBtn = eventMapLink(sharedVenue.map, labels.view_location);
+          mapBtn.classList.add("loc-map-btn");
+          actions.append(mapBtn);
+        }
+        if (sharedVenue.address) {
+          const copyBtn = el("button", "lk-btn loc-copy-btn");
+          copyBtn.type = "button";
+          copyBtn.setAttribute("aria-label", `${labels.copy_address} lokasi acara`);
+          const copyLabel = el("span", null, labels.copy_address);
+          copyBtn.append(ICONS.copy(), copyLabel);
+          const fullVenueCopy = [sharedVenue.name, sharedVenue.address].filter(Boolean).join(" — ");
+          copyBtn.addEventListener("click", () => copyToClipboard(fullVenueCopy, copyLabel, labels.copied));
+          actions.append(copyBtn);
+        }
+        location.append(actions);
+      }
+
       sec.append(location);
     }
 
@@ -1585,21 +1626,36 @@
     }
 
     if (accounts.length) {
-      const digital = el("div", "pf-gift-option pf-gift-digital");
-      digital.append(el("h3", "pf-gift-heading", "Amplop Digital"));
+      const digital = el("div", "pf-gift-option pf-gift-digital gift-folio");
+      if (typeof ornaments.cornerFloral === "function") {
+        const corner = ornaments.cornerFloral("tl");
+        corner.classList.add("gift-folio-floral");
+        digital.append(corner);
+      }
+      digital.append(
+        el("p", "gift-kicker", "Digital Envelope"),
+        el("h3", "pf-gift-heading", "Amplop Digital"),
+        el("p", "gift-hint", "Ketuk segel lilin untuk membuka kartu rekening")
+      );
 
-      const toggle = el("button", "pf-gift-toggle");
+      const toggle = el("button", "pf-gift-toggle gift-env-toggle");
       toggle.id = "gift-toggle";
       toggle.type = "button";
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-controls", "gift-list");
 
-      const stage = el("span", "pf-envelope-stage");
+      const stage = el("span", "pf-envelope-stage gift-env-stage");
       stage.setAttribute("aria-hidden", "true");
+
+      const envBack = el("span", "pf-envelope-back");
+      const envLiner = el("span", "gift-env-liner");
+      envBack.append(envLiner);
+
       const letter = el("span", "pf-envelope-letter");
       const names = el("span", "pf-envelope-letter-names");
       buildNamesSpans(names, data);
-      letter.append(el("span", "pf-envelope-letter-note", "Tanda kasih untuk"), names);
+      const letterOrn = el("span", "gift-letter-orn");
+      letter.append(el("span", "pf-envelope-letter-note", "Tanda kasih untuk"), names, letterOrn);
 
       const seal = el("span", "pf-envelope-seal-disc");
       if (typeof ornaments.waxSealImg === "function") {
@@ -1607,7 +1663,7 @@
       }
 
       stage.append(
-        el("span", "pf-envelope-back"),
+        envBack,
         letter,
         el("span", "pf-envelope-front"),
         el("span", "pf-envelope-flap"),
@@ -1616,23 +1672,39 @@
       const toggleLabel = el("span", "pf-envelope-cta-label", "Buka Amplop");
       toggle.append(stage, toggleLabel);
 
-      const cards = el("div", "lk-gift-cards");
+      const cards = el("div", "lk-gift-cards gift-cards-list");
       cards.id = "gift-list";
       cards.hidden = true;
-      accounts.forEach((acc) => {
-        const card = el("div", "lk-bank-card");
+      accounts.forEach((acc, idx) => {
+        const card = el("div", "lk-bank-card gift-bank-card");
+        card.style.setProperty("--card-i", String(idx));
         const bank = acc.bank || "Bank";
         const number = String(acc.no_rekening);
-        const face = el("div", "pf-bank-face");
+        const face = el("div", "pf-bank-face gift-bank-face");
+
+        const topRow = el("div", "gift-bank-top");
         const chip = el("span", "pf-bank-chip");
         chip.setAttribute("aria-hidden", "true");
+        topRow.append(chip, el("h4", "lk-bank-name", bank));
+
+        const numBlock = el("div", "gift-bank-num-block");
+        numBlock.append(el("span", "gift-bank-label", "Nomor Rekening"));
         const numRow = el("div", "pf-bank-num-row");
         const copyBtn = copyButton(number.replace(/\s+/g, ""), "Salin", bank);
         copyBtn.classList.add("pf-bank-copy-btn");
         copyBtn.setAttribute("aria-label", `${labels.copy_account} ${bank}`);
         numRow.append(el("p", "lk-bank-num", number), copyBtn);
-        face.append(el("h4", "lk-bank-name", bank), chip, numRow);
-        if (acc.atas_nama) face.append(el("p", "lk-bank-holder", acc.atas_nama));
+        numBlock.append(numRow);
+
+        face.append(topRow, numBlock);
+        if (acc.atas_nama) {
+          const holderRow = el("div", "gift-bank-footer");
+          holderRow.append(
+            el("span", "gift-bank-label", "Atas Nama"),
+            el("p", "lk-bank-holder", acc.atas_nama)
+          );
+          face.append(holderRow);
+        }
         card.append(face);
         cards.append(card);
       });
@@ -1642,20 +1714,46 @@
         toggle.setAttribute("aria-expanded", String(open));
         toggleLabel.textContent = open ? "Tutup Amplop" : "Buka Amplop";
         cards.hidden = !open;
+        cards.classList.toggle("is-open", open);
+        digital.classList.toggle("is-envelope-open", open);
       });
       digital.append(toggle, cards);
       giftCard.append(digital);
     }
 
     if (giftObj.alamat) {
-      const address = el("div", "pf-gift-option lk-address-card");
-      const icon = el("span", "pf-address-icon");
+      const address = el("div", "pf-gift-option lk-address-card gift-parcel");
+      const icon = el("span", "pf-address-icon gift-parcel-medallion");
+      icon.setAttribute("aria-hidden", "true");
       icon.append(ICONS.gift());
-      address.append(icon, el("h3", "pf-gift-heading", "Kirim Kado Fisik"));
-      if (giftObj.penerima) address.append(el("p", "pf-address-recipient", `Penerima: ${giftObj.penerima}`));
-      address.append(el("p", "lk-address-text", giftObj.alamat));
+
+      address.append(
+        icon,
+        el("p", "gift-kicker", "Gift Delivery"),
+        el("h3", "pf-gift-heading", "Kirim Kado Fisik")
+      );
+
+      const slip = el("div", "gift-parcel-slip");
+      if (giftObj.penerima) {
+        const recRow = el("div", "gift-slip-row");
+        recRow.append(
+          el("span", "gift-slip-label", "Penerima"),
+          el("p", "pf-address-recipient", giftObj.penerima)
+        );
+        slip.append(recRow);
+      }
+      const addrRow = el("div", "gift-slip-row");
+      addrRow.append(
+        el("span", "gift-slip-label", "Alamat Pengiriman"),
+        el("p", "lk-address-text", giftObj.alamat)
+      );
+      slip.append(addrRow);
+      address.append(slip);
+
       if (giftObj.catatan) address.append(el("p", "pf-address-note", giftObj.catatan));
-      address.append(copyButton(giftCopyText, labels.copy_address));
+      const copyAddrBtn = copyButton(giftCopyText, labels.copy_address, "alamat pengiriman kado");
+      copyAddrBtn.classList.add("gift-copy-addr-btn");
+      address.append(copyAddrBtn);
       giftCard.append(address);
     }
 

@@ -7,14 +7,11 @@
   "use strict";
 
   var ASSETS = {
-    backdropRoses: "img/backdrop-roses.jpg",
-    archFrame: "img/burgundy-arch-frame.webp",
     floralDivider: "img/burgundy-floral-divider.webp",
     waxSeal: "img/burgundy-wax-seal.webp",
-    botanicalSprig: "img/botanical-sprig.webp",
-    roseForeground: "img/rose-foreground.webp",
-    rosePetals: "img/rose-petals.webp",
-    velvetEnvelope: "img/velvet-envelope.webp"
+    callaCascade: "img/calla-cascade.webp",
+    stationeryEnvelope: "img/stationery-envelope.webp",
+    heroPortrait: "img/hero.jpg"
   };
 
   var PETAL_COLORS = ["#6E1628", "#580E1D", "#B84D58", "#D6AEB5", "#E5D3B8"];
@@ -81,21 +78,6 @@
       year: "numeric",
       timeZone: "Asia/Jakarta"
     });
-  }
-
-  function createMotes(count, extraClass) {
-    var wrap = el("div", "pf-motes" + (extraClass ? " " + extraClass : ""));
-    wrap.setAttribute("aria-hidden", "true");
-    for (var i = 0; i < count; i++) {
-      var mote = el("i");
-      mote.style.setProperty("--x", ((i * 29 + 7) % 94 + 3) + "%");
-      mote.style.setProperty("--y", ((i * 41 + 13) % 86 + 7) + "%");
-      mote.style.setProperty("--s", (2.6 + (i % 4) * 1.1).toFixed(1) + "px");
-      mote.style.setProperty("--dur", (8 + (i % 5) * 1.8).toFixed(1) + "s");
-      mote.style.setProperty("--delay", (-((i * 1.7) % 9)).toFixed(1) + "s");
-      wrap.appendChild(mote);
-    }
-    return wrap;
   }
 
   function buildNamesHeading(tagName, className, data, id) {
@@ -167,28 +149,30 @@
 
   /* ---------- Ornaments (Unified Bespoke Watercolor & Artisanal Stationery Media) ---------- */
   var ornaments = {
-    /* Layered Burgundy Botanical Scene using bespoke Art Nouveau Arch Frame */
     botanicalScene: function (placement) {
       var scene = el("div", "pf-botanical-scene pf-botanical-scene--" + placement);
       scene.setAttribute("aria-hidden", "true");
 
-      if (placement === "cover") {
-        /* 9-slice Art Nouveau arch frame so crown & corner knots never distort */
-        scene.appendChild(el("span", "pf-scene-frame pf-scene-frame--slice"));
-      } else {
-        var frame = imgEl(ASSETS.archFrame, "pf-scene-frame", "");
-        frame.loading = "eager";
-        scene.appendChild(frame);
+      if (placement === "hero") {
+        var portrait = imgEl(ASSETS.heroPortrait, "br-stationery-portrait", "");
+        portrait.loading = "eager";
+        scene.appendChild(portrait);
       }
 
-      /* Lush bottom burgundy & ivory rose garland anchored gracefully at base */
-      var garland = el("span", "pf-scene-piece pf-scene-piece--garland");
-      if (placement === "hero") garland.setAttribute("data-depth", "0.18");
-      var garlandImg = imgEl(ASSETS.roseForeground, "pf-scene-art br-garland-art", "");
-      garlandImg.loading = "eager";
-      garland.appendChild(garlandImg);
-      scene.appendChild(garland);
+      var frame = svgEl(
+        "0 0 400 600",
+        '<g fill="none" stroke="currentColor">' +
+          '<path d="M49 10 H153 C177 10 180 2 200 2 C220 2 223 10 247 10 H351 Q351 35 384 39 V561 Q351 565 351 590 H247 C223 590 220 598 200 598 C180 598 177 590 153 590 H49 Q49 565 16 561 V39 Q49 35 49 10 Z" stroke-width="1.6"/>' +
+          '<path d="M57 18 H153 C177 18 184 10 200 10 C216 10 223 18 247 18 H343 Q347 40 376 46 V554 Q347 560 343 582 H247 C223 582 216 590 200 590 C184 590 177 582 153 582 H57 Q53 560 24 554 V46 Q53 40 57 18 Z" stroke-width=".75"/>' +
+          '<path d="M32 79 Q34 54 63 45 Q76 40 73 32 Q70 27 64 32 M368 79 Q366 54 337 45 Q324 40 327 32 Q330 27 336 32 M32 521 Q34 546 63 555 Q76 560 73 568 Q70 573 64 568 M368 521 Q366 546 337 555 Q324 560 327 568 Q330 573 336 568" stroke-width="1.1"/>' +
+        '</g>',
+        "pf-scene-frame br-stationery-frame"
+      );
+      frame.setAttribute("preserveAspectRatio", "none");
 
+      var floral = imgEl(ASSETS.callaCascade, "br-stationery-floral", "");
+      floral.loading = "eager";
+      scene.append(frame, floral);
       return scene;
     },
 
@@ -201,7 +185,7 @@
 
     cornerFloral: function (pos) {
       var safePos = pos === "tr" || pos === "bl" || pos === "br" ? pos : "tl";
-      var img = imgEl(ASSETS.botanicalSprig, "pf-corner pf-corner--" + safePos, "");
+      var img = imgEl(ASSETS.callaCascade, "pf-corner pf-corner--" + safePos, "");
       img.setAttribute("aria-hidden", "true");
       return img;
     },
@@ -324,26 +308,14 @@
       var backdrop = el("div", "pf-cover-backdrop");
       backdrop.setAttribute("aria-hidden", "true");
 
-      /* Subtle flanking botanicals on wide screens */
-      [
-        { name: "tl", asset: ASSETS.botanicalSprig },
-        { name: "tr", asset: ASSETS.botanicalSprig },
-        { name: "bl", asset: ASSETS.roseForeground },
-        { name: "br", asset: ASSETS.roseForeground }
-      ].forEach(function (piece) {
-        var wrap = el("span", "pf-cover-flora pf-cover-flora--" + piece.name);
-        var art = imgEl(piece.asset, "pf-cover-flora-art", "");
-        art.loading = "eager";
-        wrap.appendChild(art);
-        backdrop.appendChild(wrap);
-      });
-      backdrop.appendChild(createMotes(12, "pf-cover-motes"));
+      var envelope = imgEl(ASSETS.stationeryEnvelope, "br-cover-envelope", "");
+      envelope.loading = "eager";
+      backdrop.appendChild(envelope);
 
       var card = el("div", "pf-cover-card");
       var scene = ornaments.botanicalScene("cover");
       var content = el("div", "pf-cover-content");
 
-      var eyebrow = el("p", "pf-cover-eyebrow", "The Wedding of");
       var names = buildNamesHeading("h1", "pf-cover-names", data);
       var dateStr = formatWeddingDate(data);
       var dateEl = el("p", "pf-cover-date", dateStr);
@@ -361,7 +333,9 @@
 
       var sealWrap = el("span", "pf-open-seal");
       sealWrap.setAttribute("aria-hidden", "true");
-      sealWrap.appendChild(ornaments.waxSealImg());
+      var initials = el("span", "br-cover-initials", (data && data.inisial) || "A & R");
+      initials.setAttribute("data-lk-initials", "");
+      sealWrap.append(ornaments.waxSealImg(), initials);
 
       var openLabel = el("span", "pf-open-label", "Buka Undangan");
       openBtn.append(sealWrap, openLabel);
@@ -370,7 +344,7 @@
       }
 
       actions.append(openBtn);
-      content.append(eyebrow, names);
+      content.appendChild(names);
       if (dateStr) content.appendChild(dateEl);
 
       var flourish = ornaments.dividerImg();
@@ -442,16 +416,13 @@
       ["tl", "tr", "bl", "br"].forEach(function (pos) {
         velvet.appendChild(svgEl("0 0 48 48", filigreeSvg, "pf-aside-filigree pf-aside-filigree--" + pos));
       });
-      velvet.appendChild(createMotes(10, "pf-aside-motes"));
 
       var card = el("div", "pf-aside-card");
       var scene = ornaments.botanicalScene("aside");
 
       var copy = el("div", "pf-aside-copy");
-      var sealBadge = el("div", "pf-aside-seal");
-      sealBadge.appendChild(ornaments.waxSealImg());
-
-      var eyebrow = el("p", "pf-aside-eyebrow", "The Wedding of");
+      var envelope = imgEl(ASSETS.stationeryEnvelope, "br-aside-envelope", "");
+      envelope.loading = "eager";
       var names = buildNamesHeading("h2", "pf-aside-names", data);
 
       var dateStr = formatWeddingDate(data);
@@ -459,7 +430,7 @@
       var dateEl = el("p", "pf-aside-meta", dateStr);
       var cityEl = el("p", "pf-aside-city", cityStr);
 
-      copy.append(sealBadge, eyebrow, names);
+      copy.append(envelope, names);
       if (dateStr) copy.appendChild(dateEl);
       if (cityStr) copy.appendChild(cityEl);
 
@@ -492,48 +463,6 @@
       scope.querySelector("#pembuka") ||
       document.getElementById("pembuka");
     if (heroEl) {
-      if (heroEl.dataset.pfDiorama !== "1") {
-        heroEl.dataset.pfDiorama = "1";
-
-        var dolly = heroEl.querySelector(".pf-hero-dolly") || heroEl;
-        var heroContent = dolly.querySelector(".pf-hero-content");
-        var insertBeforeContent = function (node) {
-          if (heroContent && heroContent.parentNode === dolly) {
-            dolly.insertBefore(node, heroContent);
-          } else {
-            dolly.appendChild(node);
-          }
-        };
-
-        // Delicate drifting velvet rose petals on open
-        if (!dolly.querySelector(".br-hero-petals")) {
-          var heroPetals = el("div", "br-hero-petals");
-          heroPetals.setAttribute("aria-hidden", "true");
-          var petalSpecs = [
-            { left: "12%", size: "18px", petal: "0%",   drift: "28px",  delay: "0.55s", dur: "4.6s" },
-            { left: "28%", size: "21px", petal: "50%",  drift: "-30px", delay: "0.88s", dur: "4.2s" },
-            { left: "48%", size: "15px", petal: "100%", drift: "38px",  delay: "0.75s", dur: "4.8s" },
-            { left: "70%", size: "19px", petal: "0%",   drift: "-34px", delay: "0.68s", dur: "4.5s" },
-            { left: "86%", size: "16px", petal: "50%",  drift: "-22px", delay: "1.02s", dur: "4.3s" }
-          ];
-          petalSpecs.forEach(function (ps) {
-            var sp = el("span");
-            sp.style.setProperty("--left", ps.left);
-            sp.style.setProperty("--size", ps.size);
-            sp.style.setProperty("--petal", ps.petal);
-            sp.style.setProperty("--drift", ps.drift);
-            sp.style.setProperty("--delay", ps.delay);
-            sp.style.setProperty("--duration", ps.dur);
-            heroPetals.appendChild(sp);
-          });
-          insertBeforeContent(heroPetals);
-        }
-      }
-
-      if (!heroEl.querySelector(".pf-hero-motes")) {
-        heroEl.appendChild(createMotes(8, "pf-hero-motes"));
-      }
-
       // 3. Hero Scroll Parallax
       var depthNodes = Array.prototype.slice.call(heroEl.querySelectorAll("[data-depth]"));
       if (depthNodes.length) {

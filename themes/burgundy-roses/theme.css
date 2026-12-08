@@ -55,7 +55,7 @@
   --t-cta-at:         2.35s;
 
   /* Tactile cotton-paper stationery grain */
-  --pf-paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
+  --pf-paper-grain: url("../../img/cotton-grain.webp");
 
   color-scheme: light;
   scrollbar-color: rgba(184, 148, 88, 0.45) var(--bg-burgundy-night);
@@ -239,17 +239,6 @@
   margin-bottom: 2px;
   filter: drop-shadow(0 6px 12px rgba(46, 5, 14, 0.24));
   animation: pf-float 6s ease-in-out infinite;
-}
-
-.pf-aside-eyebrow {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 9.5px;
-  font-weight: 500;
-  letter-spacing: 0.34em;
-  padding-left: 0.34em;
-  text-transform: uppercase;
-  color: var(--olive);
 }
 
 .pf-aside-names {
@@ -535,47 +524,6 @@ body.lk-opened .br-hero-petals span {
   overflow: hidden;
 }
 
-.pf-cover-flora {
-  display: none;
-  position: absolute;
-  pointer-events: none;
-}
-
-.pf-cover-flora-art {
-  display: block;
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 14px 24px rgba(8, 1, 3, 0.56));
-  transform-origin: var(--origin, top left);
-  animation: pf-orchid-drift var(--duration, 11s) var(--phase, 0s) ease-in-out infinite alternate;
-}
-
-@media (min-aspect-ratio: 3/4) {
-  .pf-cover-flora { display: block; }
-  .pf-cover-backdrop { --card-half: calc((100svh - 2 * var(--cover-gap)) / 3); }
-
-  .pf-cover-flora--tl,
-  .pf-cover-flora--tr {
-    top: -3svh;
-    width: clamp(170px, 26svh, 310px);
-    opacity: 0.86;
-  }
-  .pf-cover-flora--tl { left: -1vw; --phase: -3s; }
-  .pf-cover-flora--tr { right: -1vw; scale: -1 1; --phase: -6s; }
-
-  .pf-cover-flora--bl,
-  .pf-cover-flora--br {
-    bottom: -4svh;
-    width: clamp(220px, 38svh, 420px);
-    --origin: bottom center;
-    --duration: 12s;
-    opacity: 0.8;
-  }
-  .pf-cover-flora--bl { right: calc(50% + var(--card-half) - 9svh); --phase: -4s; }
-  .pf-cover-flora--br { left: calc(50% + var(--card-half) - 9svh); --phase: -8s; }
-  .pf-cover-flora--br .pf-cover-flora-art { scale: -1 1; }
-}
-
 .pf-cover-card {
   position: relative;
   z-index: 2;
@@ -648,17 +596,6 @@ body.lk-opened .br-hero-petals span {
 .pf-cover-content .pf-cover-flourish {
   width: clamp(110px, 38cqw, 178px);
   margin: 6px auto 12px;
-}
-
-.pf-cover-eyebrow {
-  margin: 0 0 calc(1.5 * var(--u));
-  font-family: var(--font-body);
-  font-size: clamp(9px, calc(2.55 * var(--u)), 12px);
-  font-weight: 500;
-  letter-spacing: 0.34em;
-  padding-left: 0.34em;
-  text-transform: uppercase;
-  color: var(--olive);
 }
 
 .pf-cover-names {
@@ -2721,5 +2658,1062 @@ body.lk-opened .pf-hero .pf-hero-actions {
     opacity: 1;
     transform: none;
     filter: none;
+  }
+}
+
+/* Botanical invitation suite */
+[data-theme="burgundy-roses"] {
+  --stationery-ink: #783748;
+  --stationery-rule: #b58f79;
+  --stationery-paper: #fbf4e7;
+  --stationery-shadow: 0 18px 40px rgb(49 19 19 / 18%);
+}
+
+[data-theme="burgundy-roses"] .lk-cover,
+.pf-aside-velvet {
+  background: var(--pf-paper-grain), radial-gradient(ellipse at 48% 34%, #f4e9da, #cbb6a4);
+}
+
+[data-theme="burgundy-roses"] .lk-cover::before,
+[data-theme="burgundy-roses"] .lk-cover::after,
+.pf-aside-velvet::before,
+.pf-aside-velvet::after {
+  content: none;
+}
+
+[data-theme="burgundy-roses"] .lk-cover {
+  grid-template-rows: minmax(min-content, 1fr);
+}
+
+.br-cover-envelope {
+  position: absolute;
+  display: none;
+  left: 50%;
+  top: 50%;
+  width: min(51vw, 640px);
+  max-height: 82svh;
+  object-fit: contain;
+  transform: translate(-78%, -51%) rotate(-19deg);
+  filter: drop-shadow(10px 17px 13px rgb(64 21 26 / 30%));
+}
+
+@media (min-width: 760px) {
+  .br-cover-envelope { display: block; }
+  .pf-cover-card { translate: min(9vw, 120px) 0; }
+}
+
+.pf-cover-card,
+.pf-aside-card {
+  background: var(--pf-paper-grain), var(--stationery-paper);
+  border: 1px solid #b89783;
+  border-radius: 18px 18px 26px 26px;
+  box-shadow: var(--stationery-shadow);
+}
+
+.pf-cover-card {
+  --u: 4px;
+  container-type: inline-size;
+  width: min(100%, 490px);
+  height: auto;
+  min-height: clamp(500px, 83svh, 650px);
+}
+
+.br-stationery-frame {
+  color: var(--stationery-ink);
+}
+
+.br-stationery-floral {
+  position: absolute;
+  display: block;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(3px 6px 4px rgb(60 26 22 / 15%));
+}
+
+.pf-botanical-scene--cover .br-stationery-floral {
+  top: 10%;
+  left: -7%;
+  width: 49%;
+  transform: rotate(11deg);
+}
+
+.pf-cover-content {
+  height: auto;
+  padding: 48px 10% 52px 36%;
+}
+
+.pf-cover-names {
+  font-size: clamp(4rem, 18cqw, 5.8rem);
+  line-height: .92;
+  text-shadow: none;
+}
+
+.pf-cover-names .pf-name-first,
+.pf-cover-names .pf-name-second {
+  display: block;
+}
+
+.pf-cover-names .pf-name-amp {
+  display: block;
+  margin-block: .04em;
+  color: var(--olive);
+  font-size: .53em;
+}
+
+.pf-cover-date {
+  margin: 18px 0 3px;
+  font-size: clamp(14px, 3.8cqw, 18px);
+  letter-spacing: .025em;
+}
+
+.pf-cover-content .pf-cover-flourish {
+  width: 86%;
+  margin: 2px auto 10px;
+}
+
+.pf-cover-guest {
+  width: 100%;
+  margin-bottom: 13px;
+  padding: 0;
+  background: none;
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.pf-cover-guest::before,
+.pf-cover-guest::after { content: none; }
+
+.pf-cover-to {
+  font-size: 9px;
+  letter-spacing: .09em;
+}
+
+.pf-cover-guest-name {
+  font-family: var(--font-display);
+  font-size: clamp(19px, 5.8cqw, 26px);
+  font-weight: 700;
+}
+
+.pf-cover-actions { width: 100%; }
+
+.pf-cover-actions .pf-open-btn,
+.pf-cover-actions .pf-open-btn:hover {
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--bg-burgundy-deep);
+  box-shadow: none;
+  font-size: 10px;
+  letter-spacing: .12em;
+  overflow: visible;
+}
+
+.pf-cover-actions .pf-open-btn::after { content: none; }
+
+.pf-cover-actions .pf-open-seal {
+  position: relative;
+  width: 57px;
+  height: 57px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 5px 3px rgb(69 25 26 / 25%));
+}
+
+.pf-cover-actions .pf-open-seal .pf-wax-seal {
+  width: 100%;
+  height: 100%;
+}
+
+.br-cover-initials {
+  position: absolute;
+  inset: 24%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #651b2b;
+  color: #fbebd8;
+  font: italic 700 12px/1 var(--font-display);
+  letter-spacing: 0;
+}
+
+.pf-cover-actions .pf-open-btn:focus-visible {
+  outline: 2px solid var(--stationery-ink);
+  outline-offset: 2px;
+}
+
+.pf-aside-card {
+  width: min(100%, 475px, calc(74svh - 42px));
+  aspect-ratio: 4 / 5;
+}
+
+.pf-aside-copy {
+  width: 100%;
+  padding: 6% 10% 9% 36%;
+  gap: 8px;
+}
+
+.br-aside-envelope {
+  width: min(65%, 165px);
+  height: auto;
+  filter: drop-shadow(0 8px 12px rgb(48 8 16 / 22%));
+}
+
+.pf-botanical-scene--aside .br-stationery-floral {
+  top: 13%;
+  left: -11%;
+  width: 49%;
+  transform: rotate(12deg);
+}
+
+.br-stationery-portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  opacity: .13;
+  filter: sepia(.32);
+}
+
+.pf-botanical-scene--hero .br-stationery-floral {
+  right: -20%;
+  bottom: -27%;
+  width: 58%;
+  transform: rotate(-25deg);
+  opacity: .8;
+}
+
+[data-theme="burgundy-roses"] #acara {
+  background: var(--pf-paper-grain), var(--bg-burgundy-deep);
+}
+
+[data-theme="burgundy-roses"] .lk-event-card,
+[data-theme="burgundy-roses"] .lk-rsvp-form,
+[data-theme="burgundy-roses"] .pf-closing-card {
+  border: 1px solid var(--stationery-rule);
+  border-radius: 32px 32px 18px 18px;
+  background: var(--pf-paper-grain), var(--stationery-paper);
+  box-shadow: inset 0 0 0 5px var(--stationery-paper), inset 0 0 0 6px var(--stationery-rule), var(--stationery-shadow);
+}
+
+[data-theme="burgundy-roses"] .lk-dresscode {
+  border: 1px solid #b3a78b;
+  border-radius: 34px 34px 22px 22px;
+  background: var(--pf-paper-grain), #e7e6d7;
+  box-shadow: inset 0 0 0 5px #e7e6d7, inset 0 0 0 6px #b3a78b, var(--stationery-shadow);
+}
+
+[data-theme="burgundy-roses"] .lk-input,
+[data-theme="burgundy-roses"] .lk-textarea {
+  border-radius: 4px;
+}
+
+[data-theme="burgundy-roses"] ::selection {
+  background: #e6b9bd;
+  color: #42131d;
+}
+
+@media (max-width: 370px) {
+  .pf-cover-content { padding-inline: 30% 8%; }
+  .pf-cover-names { font-size: 17cqw; }
+  .pf-botanical-scene--cover .br-stationery-floral { left: -12%; }
+}
+
+/* ==========================================================================
+ * Percantik: Lokasi Acara (#lokasi-acara)
+ * Estate direction card on double-ruled ivory stationery with arched
+ * glasshouse photo window, antique-gold compass medallion, and hairline rule.
+ * ========================================================================== */
+[data-theme="burgundy-roses"] #lokasi-acara.loc-card {
+  position: relative;
+  max-width: 404px;
+  margin: 30px auto 0;
+  padding: clamp(30px, 7.5vw, 38px) clamp(22px, 6vw, 30px) clamp(28px, 7vw, 34px);
+  border: 1px solid var(--stationery-rule);
+  border-radius: 32px 32px 18px 18px;
+  background: var(--pf-paper-grain), var(--stationery-paper);
+  box-shadow:
+    inset 0 0 0 5px var(--stationery-paper),
+    inset 0 0 0 6px var(--stationery-rule),
+    0 24px 52px rgba(14, 2, 5, 0.48);
+  color: var(--ink-primary);
+  text-align: center;
+  overflow: hidden;
+}
+
+[data-theme="burgundy-roses"] #lokasi-acara .loc-medallion {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  border: 1px solid var(--stationery-rule);
+  background: radial-gradient(circle at 35% 30%, #fffdf8, #f3e8d7);
+  box-shadow:
+    inset 0 0 0 3px var(--stationery-paper),
+    inset 0 0 0 4px rgba(181, 143, 121, 0.45),
+    0 6px 14px rgba(46, 5, 14, 0.1);
+  color: var(--bg-burgundy);
+  opacity: 0;
+  transform: scale(0.72) rotate(-14deg);
+  transition: transform 620ms var(--pf-ease, cubic-bezier(0.22, 1, 0.36, 1)) 140ms, opacity 480ms ease 140ms;
+}
+
+[data-theme="burgundy-roses"] #lokasi-acara .loc-medallion svg {
+  width: 20px;
+  height: 20px;
+}
+
+[data-theme="burgundy-roses"] #lokasi-acara .loc-kicker {
+  margin: 0 0 4px;
+  font-family: var(--font-body);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  padding-left: 0.32em;
+  text-transform: uppercase;
+  color: var(--olive);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: transform 520ms var(--pf-ease, cubic-bezier(0.22, 1, 0.36, 1)) 220ms, opacity 480ms ease 220ms;
+}
+
+[data-theme="burgundy-roses"] #lokasi-acara .pf-event-location-title {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(28px, 7vw, 34px);
+  line-height: 1.1;
+  letter-spacing: 0.015em;
+  color: var(--bg-burgundy);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: transform 560ms var(--pf-ease, cubic-bezier(0.22, 1, 0.36, 1)) 280ms, opacity 500ms ease 280ms;
+}
+
+[data-theme="burgundy-roses"] #lokasi-acara .loc-figure {
+  margin: 0 auto 18px;
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  transition: transform 720ms var(--pf-ease, cubic-bezier(0.22, 1, 0.36, 1)) 320ms, opacity 620ms ease 320ms;
+}
+
+[data-theme="burgundy-roses"] #lokasi-acara .loc-arch-frame {
+  position: relative;
+  padding: 7px;
+  border-radius: 170px 170px 12px 12px;
+  background: linear-gradient(180deg, #fffdf9, #f3e7d5);
+  border: 1px solid rgba(181, 143, 121, 0.65);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 253, 248, 0.9),
+    0 12px 26px rgba(46, 5, 14, 0.12);
+  overflow: hidden;
+}
+
+[data-theme="burgundy-roses"] #lokasi-acara .loc-villa-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 162px 162px 6px 6px;
+  border: 1px solid rgba(184, 148, 88, 0.38);
+  filter: contrast(1.03) saturate(0.92) sepia(0.06);
+  transition: transform 700ms var(--pf-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+[data-theme="burgundy-roses"] #lokasi-acara .loc-arch-frame:hover .loc-villa-img {
+  transform: scale(1.035);
+}
+
+[data-theme="burgundy-roses"] #lokasi-acara .loc-caption {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 2px 12px;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  padding-left: calc(12px + 0.24em);
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+[data-theme="burgundy-roses"] #lokasi-acara .loc-venue {
+  margin: 0 auto 2px;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 5.2vw, 23px);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--bg-burgundy);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: transform 560ms var(--pf-ease, cubic-bezier(0.22, 1, 0.36, 1)) 420ms, opacity 500ms ease 420ms;
+}
+
+[data-theme="burgundy-roses"] #lokasi-acara .loc-rule {
+  width: 72px;
+  height: 1px;
+  margin: 12px auto 14px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 640ms var(--pf-ease, cubic-bezier(0.22, 1, 0.36, 1)) 480ms;
+}
+
+[data-theme="burgundy-roses"] #lokasi-acara .loc-address {
+  margin: 0 auto 20px;
+  max-width: 34ch;
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: var(--ink-muted);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: transform 560ms var(--pf-ease, cubic-bezier(0.22, 1, 0.36, 1)) 520ms, opacity 500ms ease 520ms;
+}
+
+[data-theme="burgundy-roses"] #lokasi-acara .loc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: transform 560ms var(--pf-ease, cubic-bezier(0.22, 1, 0.36, 1)) 580ms, opacity 500ms ease 580ms;
+}
+
+[data-theme="burgundy-roses"] #lokasi-acara .loc-map-btn {
+  min-height: 44px;
+  padding: 11px 22px;
+  border-radius: 4px;
+  background: linear-gradient(155deg, var(--bg-burgundy-mid), var(--bg-burgundy-deep));
+  border: 1px solid rgba(232, 215, 188, 0.56);
+  color: var(--accent-gold-light);
+  box-shadow: 0 8px 20px rgba(46, 5, 14, 0.22);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
+}
+
+[data-theme="burgundy-roses"] #lokasi-acara .loc-map-btn:hover,
+[data-theme="burgundy-roses"] #lokasi-acara .loc-map-btn:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(46, 5, 14, 0.3);
+  border-color: var(--accent-gold-light);
+}
+
+[data-theme="burgundy-roses"] #lokasi-acara .loc-copy-btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 4px;
+  background: rgba(255, 253, 248, 0.72);
+  border: 1px solid rgba(181, 143, 121, 0.75);
+  color: var(--bg-burgundy);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+[data-theme="burgundy-roses"] #lokasi-acara .loc-copy-btn:hover,
+[data-theme="burgundy-roses"] #lokasi-acara .loc-copy-btn:focus-visible {
+  background: var(--bg-burgundy);
+  border-color: var(--bg-burgundy);
+  color: var(--accent-gold-light);
+  transform: translateY(-1px);
+}
+
+[data-theme="burgundy-roses"] #lokasi-acara.is-in .loc-medallion,
+[data-theme="burgundy-roses"] #lokasi-acara.is-visible .loc-medallion,
+[data-theme="burgundy-roses"] #lokasi-acara.in .loc-medallion {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+[data-theme="burgundy-roses"] #lokasi-acara.is-in .loc-kicker,
+[data-theme="burgundy-roses"] #lokasi-acara.is-visible .loc-kicker,
+[data-theme="burgundy-roses"] #lokasi-acara.in .loc-kicker,
+[data-theme="burgundy-roses"] #lokasi-acara.is-in .pf-event-location-title,
+[data-theme="burgundy-roses"] #lokasi-acara.is-visible .pf-event-location-title,
+[data-theme="burgundy-roses"] #lokasi-acara.in .pf-event-location-title,
+[data-theme="burgundy-roses"] #lokasi-acara.is-in .loc-figure,
+[data-theme="burgundy-roses"] #lokasi-acara.is-visible .loc-figure,
+[data-theme="burgundy-roses"] #lokasi-acara.in .loc-figure,
+[data-theme="burgundy-roses"] #lokasi-acara.is-in .loc-venue,
+[data-theme="burgundy-roses"] #lokasi-acara.is-visible .loc-venue,
+[data-theme="burgundy-roses"] #lokasi-acara.in .loc-venue,
+[data-theme="burgundy-roses"] #lokasi-acara.is-in .loc-address,
+[data-theme="burgundy-roses"] #lokasi-acara.is-visible .loc-address,
+[data-theme="burgundy-roses"] #lokasi-acara.in .loc-address,
+[data-theme="burgundy-roses"] #lokasi-acara.is-in .loc-actions,
+[data-theme="burgundy-roses"] #lokasi-acara.is-visible .loc-actions,
+[data-theme="burgundy-roses"] #lokasi-acara.in .loc-actions {
+  opacity: 1;
+  transform: none;
+}
+
+[data-theme="burgundy-roses"] #lokasi-acara.is-in .loc-rule,
+[data-theme="burgundy-roses"] #lokasi-acara.is-visible .loc-rule,
+[data-theme="burgundy-roses"] #lokasi-acara.in .loc-rule {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+ * Percantik: Amplop Digital & Kirim Kado Fisik (#hadiah)
+ * Double-ruled botanical stationery folio, velvet envelope with calla-orchid
+ * vellum liner & wax seal, embossed metallic bank cards, and keepsake parcel slip.
+ * ========================================================================== */
+[data-theme="burgundy-roses"] #hadiah .pf-gift-card {
+  gap: 22px;
+  max-width: 420px;
+}
+
+[data-theme="burgundy-roses"] #hadiah .pf-gift-option {
+  position: relative;
+  padding: clamp(28px, 6.8vw, 36px) clamp(20px, 5.5vw, 28px);
+  border: 1px solid var(--stationery-rule);
+  border-radius: 32px 32px 18px 18px;
+  background: var(--pf-paper-grain), var(--stationery-paper);
+  box-shadow:
+    inset 0 0 0 5px var(--stationery-paper),
+    inset 0 0 0 6px var(--stationery-rule),
+    var(--stationery-shadow);
+  overflow: hidden;
+  text-align: center;
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-folio-floral {
+  position: absolute;
+  top: -18px;
+  left: -24px;
+  width: clamp(66px, 18vw, 88px);
+  height: auto;
+  opacity: 0.17;
+  transform: rotate(10deg);
+  pointer-events: none;
+  user-select: none;
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-kicker {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 4px;
+  font-family: var(--font-body);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  padding-left: 0.32em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+[data-theme="burgundy-roses"] #hadiah .pf-gift-heading {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(25px, 6.4vw, 30px);
+  line-height: 1.15;
+  color: var(--bg-burgundy);
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-hint {
+  position: relative;
+  z-index: 1;
+  margin: 6px auto 0;
+  max-width: 30ch;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+/* Tactile 3D Botanical Velvet Envelope */
+[data-theme="burgundy-roses"] #hadiah .gift-env-toggle {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 272px);
+  margin: 22px auto 0;
+  padding: 6px 0 4px;
+  gap: 18px;
+  transition: padding-top 420ms var(--pf-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-env-toggle[aria-expanded="true"] {
+  padding-top: 86px;
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-env-stage {
+  width: 100%;
+  aspect-ratio: 1.66;
+  perspective: 900px;
+  filter: drop-shadow(0 16px 26px rgba(40, 5, 13, 0.24));
+  transition: transform 340ms var(--pf-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-env-toggle:hover .gift-env-stage {
+  transform: translateY(-2px);
+}
+
+[data-theme="burgundy-roses"] #hadiah .pf-envelope-back {
+  background: linear-gradient(180deg, #3c0713, #27030b);
+  border: 1px solid rgba(196, 161, 104, 0.62);
+  border-radius: 6px;
+  box-shadow: inset 0 0 24px rgba(10, 1, 4, 0.65);
+  overflow: hidden;
+}
+
+/* Botanical Calla & Orchid Vellum Inner Liner */
+[data-theme="burgundy-roses"] #hadiah .gift-env-liner {
+  position: absolute;
+  inset: 3px;
+  border-radius: 4px;
+  background-color: #f6ecdb;
+  background-image:
+    radial-gradient(ellipse 80% 70% at 50% 25%, rgba(255, 252, 245, 0.62), rgba(236, 220, 194, 0.78)),
+    url("../../img/calla-cascade.webp");
+  background-size: cover, 76% auto;
+  background-position: center, 50% 10%;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 280ms ease 140ms;
+}
+
+[data-theme="burgundy-roses"] #hadiah #gift-toggle[aria-expanded="true"] .gift-env-liner {
+  opacity: 0.96;
+}
+
+[data-theme="burgundy-roses"] #hadiah .pf-envelope-letter {
+  inset: 10% 8% 12%;
+  padding: 12px 10px 10px;
+  background: var(--pf-paper-grain), #fffcf6;
+  border: 1px solid var(--stationery-rule);
+  border-radius: 5px;
+  box-shadow:
+    inset 0 0 0 3px #fffcf6,
+    inset 0 0 0 4px rgba(184, 148, 88, 0.45),
+    0 10px 24px rgba(24, 3, 8, 0.28);
+  color: var(--bg-burgundy);
+  gap: 3px;
+  transition: transform 520ms var(--pf-ease, cubic-bezier(0.22, 1, 0.36, 1)), opacity 220ms ease 80ms;
+}
+
+[data-theme="burgundy-roses"] #hadiah .pf-envelope-letter-note {
+  font-family: var(--font-body);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+[data-theme="burgundy-roses"] #hadiah .pf-envelope-letter-names {
+  font: 400 clamp(22px, 6.2vw, 27px)/1.05 var(--font-script);
+  color: var(--bg-burgundy);
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-letter-orn {
+  display: block;
+  width: 38px;
+  height: 1px;
+  margin-top: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+}
+
+/* Folded Velvet Front Pocket — seamless corner-to-corner envelope fold */
+[data-theme="burgundy-roses"] #hadiah .pf-envelope-front {
+  background:
+    linear-gradient(148deg, rgba(132, 26, 48, 0.65) 0%, transparent 48%),
+    linear-gradient(212deg, rgba(28, 3, 9, 0.58) 0%, transparent 48%),
+    linear-gradient(0deg, #370610 0%, #5e1020 58%, #6d1527 100%);
+  border: 1px solid rgba(196, 161, 104, 0.55);
+  border-radius: 6px;
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+  box-shadow: inset 0 -10px 20px rgba(16, 2, 6, 0.35);
+}
+
+[data-theme="burgundy-roses"] #hadiah .pf-envelope-front::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(31deg, transparent 49.4%, rgba(232, 215, 188, 0.24) 50%, transparent 50.6%),
+    linear-gradient(-31deg, transparent 49.4%, rgba(232, 215, 188, 0.24) 50%, transparent 50.6%);
+  pointer-events: none;
+}
+
+/* Velvet Top Flap with Delicate Gold Foil Trim */
+[data-theme="burgundy-roses"] #hadiah .pf-envelope-flap {
+  height: 56%;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(166, 44, 68, 0.45), transparent 70%),
+    linear-gradient(180deg, #74172b 0%, #4e0b19 100%);
+  border: 1px solid rgba(196, 161, 104, 0.62);
+  border-radius: 6px 6px 0 0;
+  transform-origin: top center;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1) 120ms, z-index 0s 360ms;
+}
+
+[data-theme="burgundy-roses"] #hadiah .pf-envelope-flap::after {
+  inset: 1px 2px;
+  background: linear-gradient(180deg, rgba(232, 215, 188, 0.72), rgba(184, 148, 88, 0.92));
+  clip-path: polygon(0 0, 50% 100%, 100% 0, 50% 97.5%);
+}
+
+[data-theme="burgundy-roses"] #hadiah .pf-envelope-seal-disc {
+  top: 54%;
+  width: clamp(50px, 14vw, 60px);
+  filter: drop-shadow(0 6px 10px rgba(20, 2, 6, 0.56));
+  transition: opacity 220ms ease 400ms, transform 320ms var(--pf-ease, cubic-bezier(0.22, 1, 0.36, 1)) 380ms;
+}
+
+[data-theme="burgundy-roses"] #hadiah #gift-toggle[aria-expanded="true"] .pf-envelope-flap {
+  z-index: 0;
+  transform: rotateX(154deg);
+  transition-delay: 80ms, 310ms;
+}
+
+[data-theme="burgundy-roses"] #hadiah #gift-toggle[aria-expanded="true"] .pf-envelope-letter {
+  opacity: 1;
+  transform: translateY(-48%);
+  transition-delay: 300ms, 260ms;
+}
+
+[data-theme="burgundy-roses"] #hadiah #gift-toggle[aria-expanded="true"] .pf-envelope-seal-disc {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.72) rotate(12deg);
+  transition-delay: 0ms, 0ms;
+}
+
+[data-theme="burgundy-roses"] #hadiah .pf-envelope-cta-label {
+  min-height: 44px;
+  padding: 10px 24px;
+  border-radius: 4px;
+  border: 1px solid rgba(181, 143, 121, 0.85);
+  background: rgba(255, 253, 248, 0.76);
+  color: var(--bg-burgundy);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(46, 5, 14, 0.06);
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+[data-theme="burgundy-roses"] #hadiah .pf-gift-toggle:hover .pf-envelope-cta-label,
+[data-theme="burgundy-roses"] #hadiah .pf-gift-toggle:focus-visible .pf-envelope-cta-label {
+  background: linear-gradient(155deg, var(--bg-burgundy-mid), var(--bg-burgundy-deep));
+  border-color: var(--bg-burgundy-deep);
+  color: var(--accent-gold-light);
+  transform: translateY(-1px);
+}
+
+/* Embossed Private-Client Keepsake Bank Cards */
+@keyframes gift-card-unfurl {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-cards-list {
+  gap: 14px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(181, 143, 121, 0.52);
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-cards-list.is-open .gift-bank-card {
+  animation: gift-card-unfurl 520ms var(--pf-ease, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  animation-delay: calc(var(--card-i, 0) * 110ms + 80ms);
+}
+
+[data-theme="burgundy-roses"] #hadiah .lk-bank-card {
+  width: min(100%, 340px);
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-bank-face {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 172px;
+  aspect-ratio: auto;
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(232, 215, 188, 0.36);
+  background:
+    radial-gradient(ellipse 85% 75% at 100% 0%, rgba(184, 148, 88, 0.22), transparent 62%),
+    radial-gradient(ellipse 70% 70% at 0% 100%, rgba(138, 30, 52, 0.42), transparent 65%),
+    linear-gradient(142deg, #6b1427 0%, #3d0713 55%, #24030a 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(232, 215, 188, 0.14),
+    0 14px 28px rgba(38, 5, 12, 0.26);
+  overflow: hidden;
+  color: #fdf6ea;
+}
+
+[data-theme="burgundy-roses"] #hadiah .lk-bank-card:nth-child(even) .gift-bank-face {
+  background:
+    radial-gradient(ellipse 85% 75% at 100% 0%, rgba(212, 184, 126, 0.2), transparent 62%),
+    radial-gradient(ellipse 70% 70% at 0% 100%, rgba(105, 120, 88, 0.36), transparent 65%),
+    linear-gradient(142deg, #4f5d42 0%, #313b28 55%, #1f2619 100%);
+}
+
+/* Fine inner gold hairline border inside each bank card */
+[data-theme="burgundy-roses"] #hadiah .gift-bank-face::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 8px;
+  border: 1px solid rgba(232, 215, 188, 0.22);
+  pointer-events: none;
+}
+
+/* Subtle diagonal satin light sheen */
+[data-theme="burgundy-roses"] #hadiah .gift-bank-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(118deg, transparent 36%, rgba(255, 245, 224, 0.08) 49%, transparent 62%);
+  pointer-events: none;
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-bank-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+[data-theme="burgundy-roses"] #hadiah .lk-bank-name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent-gold-light);
+  text-align: right;
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-bank-num-block {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 4px;
+  width: 100%;
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-bank-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(232, 215, 188, 0.72);
+}
+
+[data-theme="burgundy-roses"] #hadiah .pf-bank-face .lk-bank-num {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(15px, 4.3vw, 18px);
+  letter-spacing: 0.09em;
+  font-variant-numeric: tabular-nums;
+  color: #fffaf2;
+  white-space: nowrap;
+}
+
+[data-theme="burgundy-roses"] #hadiah .pf-bank-face .pf-bank-copy-btn {
+  min-height: 42px;
+  padding: 8px 13px;
+  border-radius: 4px;
+  background: rgba(252, 249, 245, 0.13);
+  border: 1px solid rgba(232, 215, 188, 0.56);
+  color: #fffaf2;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+[data-theme="burgundy-roses"] #hadiah .pf-bank-face .pf-bank-copy-btn:hover,
+[data-theme="burgundy-roses"] #hadiah .pf-bank-face .pf-bank-copy-btn:focus-visible {
+  background: var(--accent-gold-light);
+  border-color: var(--accent-gold-light);
+  color: var(--bg-burgundy-deep);
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-bank-footer {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 2px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(232, 215, 188, 0.18);
+  width: 100%;
+}
+
+[data-theme="burgundy-roses"] #hadiah .lk-bank-holder {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 250, 242, 0.92);
+}
+
+/* Keepsake Parcel Tag Card (Kirim Kado Fisik) */
+[data-theme="burgundy-roses"] #hadiah .gift-parcel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  background: var(--pf-paper-grain), #f6f0e4;
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-parcel-medallion {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  border: 1px solid var(--stationery-rule);
+  background: radial-gradient(circle at 35% 30%, #fffdf8, #efe3cf);
+  box-shadow:
+    inset 0 0 0 3px var(--stationery-paper),
+    inset 0 0 0 4px rgba(181, 143, 121, 0.45),
+    0 6px 14px rgba(46, 5, 14, 0.08);
+  color: var(--bg-burgundy);
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-parcel-medallion svg {
+  width: 20px;
+  height: 20px;
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-parcel-slip {
+  width: 100%;
+  margin: 14px 0 6px;
+  padding: 16px 18px;
+  border-radius: 10px;
+  border: 1px dashed rgba(181, 143, 121, 0.78);
+  background: rgba(255, 253, 248, 0.72);
+  display: grid;
+  gap: 12px;
+  text-align: left;
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-slip-row {
+  display: grid;
+  gap: 3px;
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-slip-row + .gift-slip-row {
+  padding-top: 12px;
+  border-top: 1px solid rgba(181, 143, 121, 0.28);
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-slip-label {
+  font-family: var(--font-body);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-parcel .pf-address-recipient {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--bg-burgundy);
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-parcel .lk-address-text {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-primary);
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-parcel .pf-address-note {
+  margin: 4px auto 12px;
+  max-width: 34ch;
+  font-size: 12.5px;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-copy-addr-btn {
+  min-height: 44px;
+  padding: 11px 22px;
+  border-radius: 4px;
+  background: linear-gradient(155deg, var(--bg-burgundy-mid), var(--bg-burgundy-deep));
+  border: 1px solid rgba(232, 215, 188, 0.56);
+  color: var(--accent-gold-light);
+  box-shadow: 0 8px 18px rgba(46, 5, 14, 0.18);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+[data-theme="burgundy-roses"] #hadiah .gift-copy-addr-btn:hover,
+[data-theme="burgundy-roses"] #hadiah .gift-copy-addr-btn:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(46, 5, 14, 0.26);
+  border-color: var(--accent-gold-light);
+}
+
+/* Reduced-motion safety for Lokasi Acara & Hadiah choreography */
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="burgundy-roses"] #lokasi-acara .loc-medallion,
+  [data-theme="burgundy-roses"] #lokasi-acara .loc-kicker,
+  [data-theme="burgundy-roses"] #lokasi-acara .pf-event-location-title,
+  [data-theme="burgundy-roses"] #lokasi-acara .loc-figure,
+  [data-theme="burgundy-roses"] #lokasi-acara .loc-venue,
+  [data-theme="burgundy-roses"] #lokasi-acara .loc-rule,
+  [data-theme="burgundy-roses"] #lokasi-acara .loc-address,
+  [data-theme="burgundy-roses"] #lokasi-acara .loc-actions {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  [data-theme="burgundy-roses"] #hadiah .gift-cards-list.is-open .gift-bank-card {
+    animation: none;
+  }
+
+  [data-theme="burgundy-roses"] #hadiah .gift-env-toggle,
+  [data-theme="burgundy-roses"] #hadiah .gift-env-stage,
+  [data-theme="burgundy-roses"] #hadiah .pf-envelope-flap,
+  [data-theme="burgundy-roses"] #hadiah .pf-envelope-letter,
+  [data-theme="burgundy-roses"] #hadiah .pf-envelope-seal-disc {
+    transition: none;
   }
 }
