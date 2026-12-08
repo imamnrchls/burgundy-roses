@@ -3717,3 +3717,91 @@ body.lk-opened .pf-hero .pf-hero-actions {
     transition: none;
   }
 }
+
+/* ==========================================================================
+ * Hero Stationery Frame — Live Hand-Drawn Ink Stroke Choreography
+ * Right as the cover lifts (body.lk-opened), twin fountain-pen strokes sweep
+ * symmetrically from the top crown down both margins to meet at the bottom,
+ * trailed by the inner hairline and four curling corner scrolls.
+ * ========================================================================== */
+@keyframes br-stroke-draw {
+  0% {
+    stroke-dashoffset: 102;
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes br-hero-floral-bloom {
+  from {
+    opacity: 0;
+    transform: translate3d(14px, 18px, 0) rotate(-25deg) scale(0.95);
+  }
+  to {
+    opacity: 0.8;
+    transform: rotate(-25deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme="burgundy-roses"] .pf-botanical-scene--hero .br-stationery-frame,
+  [data-theme="burgundy-roses"] body.lk-opened .pf-botanical-scene--hero .br-stationery-frame {
+    animation: none;
+    opacity: 0.92;
+  }
+
+  [data-theme="burgundy-roses"] .pf-botanical-scene--hero .br-stationery-frame path {
+    stroke-dasharray: 102;
+    stroke-dashoffset: 102;
+    opacity: 0;
+  }
+
+  [data-theme="burgundy-roses"] body.lk-opened .pf-botanical-scene--hero .br-stationery-frame .br-frame-outer {
+    animation: br-stroke-draw 1.75s cubic-bezier(0.32, 0.04, 0.22, 1) 0.46s both;
+  }
+
+  [data-theme="burgundy-roses"] body.lk-opened .pf-botanical-scene--hero .br-stationery-frame .br-frame-inner {
+    animation: br-stroke-draw 1.72s cubic-bezier(0.32, 0.04, 0.22, 1) 0.72s both;
+  }
+
+  [data-theme="burgundy-roses"] body.lk-opened .pf-botanical-scene--hero .br-stationery-frame .br-frame-scroll--top {
+    animation: br-stroke-draw 0.64s cubic-bezier(0.22, 1, 0.36, 1) 0.96s both;
+  }
+
+  [data-theme="burgundy-roses"] body.lk-opened .pf-botanical-scene--hero .br-stationery-frame .br-frame-scroll--bottom {
+    animation: br-stroke-draw 0.64s cubic-bezier(0.22, 1, 0.36, 1) 1.78s both;
+  }
+
+  [data-theme="burgundy-roses"] body:not(.lk-opened) .pf-botanical-scene--hero .br-stationery-floral,
+  [data-theme="burgundy-roses"] body:not(.lk-opened) .pf-hero .lk-countdown {
+    opacity: 0;
+  }
+
+  [data-theme="burgundy-roses"] body.lk-opened .pf-botanical-scene--hero .br-stationery-floral {
+    animation: br-hero-floral-bloom 1.1s var(--ease) 0.92s both;
+  }
+
+  [data-theme="burgundy-roses"] body.lk-opened .pf-hero .lk-countdown {
+    animation: pf-fade-in 540ms calc(var(--t-cd-at) - 0.14s) ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="burgundy-roses"] .pf-botanical-scene--hero .br-stationery-frame path {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+    animation: none;
+  }
+
+  [data-theme="burgundy-roses"] .pf-botanical-scene--hero .br-stationery-floral {
+    opacity: 0.8;
+    animation: none;
+  }
+}

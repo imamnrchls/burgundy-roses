@@ -161,10 +161,15 @@
 
       var frame = svgEl(
         "0 0 400 600",
-        '<g fill="none" stroke="currentColor">' +
-          '<path d="M49 10 H153 C177 10 180 2 200 2 C220 2 223 10 247 10 H351 Q351 35 384 39 V561 Q351 565 351 590 H247 C223 590 220 598 200 598 C180 598 177 590 153 590 H49 Q49 565 16 561 V39 Q49 35 49 10 Z" stroke-width="1.6"/>' +
-          '<path d="M57 18 H153 C177 18 184 10 200 10 C216 10 223 18 247 18 H343 Q347 40 376 46 V554 Q347 560 343 582 H247 C223 582 216 590 200 590 C184 590 177 582 153 582 H57 Q53 560 24 554 V46 Q53 40 57 18 Z" stroke-width=".75"/>' +
-          '<path d="M32 79 Q34 54 63 45 Q76 40 73 32 Q70 27 64 32 M368 79 Q366 54 337 45 Q324 40 327 32 Q330 27 336 32 M32 521 Q34 546 63 555 Q76 560 73 568 Q70 573 64 568 M368 521 Q366 546 337 555 Q324 560 327 568 Q330 573 336 568" stroke-width="1.1"/>' +
+        '<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path class="br-frame-outer" pathLength="100" d="M200 2 C220 2 223 10 247 10 H351 Q351 35 384 39 V561 Q351 565 351 590 H247 C223 590 220 598 200 598" stroke-width="1.6"/>' +
+          '<path class="br-frame-outer" pathLength="100" d="M200 2 C180 2 177 10 153 10 H49 Q49 35 16 39 V561 Q49 565 49 590 H153 C177 590 180 598 200 598" stroke-width="1.6"/>' +
+          '<path class="br-frame-inner" pathLength="100" d="M200 10 C216 10 223 18 247 18 H343 Q347 40 376 46 V554 Q347 560 343 582 H247 C223 582 216 590 200 590" stroke-width=".75"/>' +
+          '<path class="br-frame-inner" pathLength="100" d="M200 10 C184 10 177 18 153 18 H57 Q53 40 24 46 V554 Q53 560 57 582 H153 C177 582 184 590 200 590" stroke-width=".75"/>' +
+          '<path class="br-frame-scroll br-frame-scroll--top" pathLength="100" d="M32 79 Q34 54 63 45 Q76 40 73 32 Q70 27 64 32" stroke-width="1.1"/>' +
+          '<path class="br-frame-scroll br-frame-scroll--top" pathLength="100" d="M368 79 Q366 54 337 45 Q324 40 327 32 Q330 27 336 32" stroke-width="1.1"/>' +
+          '<path class="br-frame-scroll br-frame-scroll--bottom" pathLength="100" d="M32 521 Q34 546 63 555 Q76 560 73 568 Q70 573 64 568" stroke-width="1.1"/>' +
+          '<path class="br-frame-scroll br-frame-scroll--bottom" pathLength="100" d="M368 521 Q366 546 337 555 Q324 560 327 568 Q330 573 336 568" stroke-width="1.1"/>' +
         '</g>',
         "pf-scene-frame br-stationery-frame"
       );
