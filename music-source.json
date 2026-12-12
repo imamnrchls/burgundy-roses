@@ -1,0 +1,13 @@
+{
+  "title": "Goldberg Variations, BWV 988 - Variatio 13",
+  "composer": "J. S. Bach (public domain)",
+  "piano": "Kimiko Ishizaka",
+  "project": "https://opengoldbergvariations.org/",
+  "recording": "https://archive.org/details/OpenGoldbergVariations",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "evidence": "https://archive.org/metadata/OpenGoldbergVariations",
+  "source": "https://archive.org/download/OpenGoldbergVariations/Kimiko%20Ishizaka%20-%20J.S.%20Bach-%20-Open-%20Goldberg%20Variations%2C%20BWV%20988%20%28Piano%29%20-%2014%20Variatio%2013%20a%202%20Clav..mp3",
+  "sourceSHA256": "c35b0c3c58ebd5a944d28cfab4b00c075d17deb6834915221d1ce6b454be0c3a",
+  "edits": "Full recording, 1.4 s fade-in, MP3 128 kbps, looped during playback",
+  "sha256": "d070c2846e613782feabcbcdc39aea5aee81afb7f2277f1858606048f6542514"
+}

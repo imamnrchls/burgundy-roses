@@ -183,12 +183,11 @@ window.INVITATION_DATA = {
   },
 
   // Musik:
-  // - Isi "synth" untuk alunan harp lembut bawaan (Canon in D, tanpa butuh file eksternal).
   // - Isi path MP3 (mis. "audio/lagu.mp3") untuk memutar file audio Anda sendiri.
   // - Isi "" untuk menyembunyikan tombol musik.
   musik: {
-    url: "synth",
-    judul: "Canon in D — Soft Harp Prelude"
+    url: "goldberg.mp3",
+    judul: "Goldberg Variations, BWV 988 - Variatio 13"
   },
 
   penutup: {

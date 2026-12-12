@@ -69,17 +69,6 @@
   const RATE_LIMIT_MS = 15000;
   const AUDIO_TARGET_VOL = 0.6;
 
-  // Soft Canon-in-D acoustic harp progression (used when musik.url === "synth")
-  const HARP_NOTES = [
-    293.66, 369.99, 440.00, 587.33,
-    220.00, 277.18, 329.63, 440.00,
-    246.94, 293.66, 369.99, 493.88,
-    185.00, 220.00, 277.18, 369.99,
-    196.00, 246.94, 293.66, 392.00,
-    146.83, 220.00, 293.66, 369.99,
-    196.00, 246.94, 293.66, 493.88,
-    220.00, 277.18, 329.63, 554.37
-  ];
 
   const MONTHS_ID = [
     "Januari", "Februari", "Maret", "April", "Mei", "Juni",
@@ -422,7 +411,7 @@
     }
   }
 
-  /* ---------- Audio Manager (Supports "synth" Soft Harp OR MP3 fade) ---------- */
+  /* ---------- Audio Manager (fade 0 -> 0.6, hidden if musik.url empty) ---------- */
   function createAudioManager(musicConfig) {
     const btn = $("#lk-music-btn");
     const audio = $("#lk-audio") || (() => {
@@ -435,13 +424,8 @@
     })();
 
     const url = musicConfig && typeof musicConfig.url === "string" ? musicConfig.url.trim() : "";
-    const isSynth = url.toLowerCase() === "synth";
     let enabled = Boolean(url);
     let fadeTimer = null;
-    let isPlaying = false;
-    let synthCtx = null;
-    let synthTimer = null;
-    let synthStep = 0;
 
     if (!enabled || !btn) {
       if (btn) btn.hidden = true;
@@ -452,47 +436,16 @@
       };
     }
 
-    if (!isSynth) {
-      audio.src = url;
-      audio.loop = true;
-      audio.preload = "none";
-    }
+    audio.addEventListener('playing', () => window.showMusicCredit(btn, audio.src));
+    audio.src = url;
+    audio.loop = true;
+    audio.preload = "none";
 
-    function updateButton(playing) {
-      isPlaying = playing;
-      btn.setAttribute("aria-pressed", playing ? "true" : "false");
-      btn.setAttribute("aria-label", playing ? "Jeda musik latar" : "Putar musik latar");
-      btn.classList.toggle("is-playing", playing);
-      btn.replaceChildren(playing ? ICONS.disc() : ICONS.discMuted());
-    }
-
-    function pluckNote(freq) {
-      if (!synthCtx) return;
-      const now = synthCtx.currentTime;
-      const osc = synthCtx.createOscillator();
-      const harm = synthCtx.createOscillator();
-      const gain = synthCtx.createGain();
-      const harmGain = synthCtx.createGain();
-
-      osc.type = "sine";
-      harm.type = "triangle";
-      osc.frequency.setValueAtTime(freq, now);
-      harm.frequency.setValueAtTime(freq * 2, now);
-
-      harmGain.gain.setValueAtTime(0.14, now);
-      harm.connect(harmGain);
-      harmGain.connect(gain);
-      osc.connect(gain);
-
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.04, now + 0.06);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
-      gain.connect(synthCtx.destination);
-
-      osc.start(now);
-      harm.start(now);
-      osc.stop(now + 2.5);
-      harm.stop(now + 2.5);
+    function updateButton(isPlaying) {
+      btn.setAttribute("aria-pressed", isPlaying ? "true" : "false");
+      btn.setAttribute("aria-label", isPlaying ? "Jeda musik latar" : "Putar musik latar");
+      btn.classList.toggle("is-playing", isPlaying);
+      btn.replaceChildren(isPlaying ? ICONS.disc() : ICONS.discMuted());
     }
 
     function fadeVolume(target, ms) {
@@ -511,61 +464,26 @@
       });
     }
 
-    async function playAudio(showNotice) {
-      if (!enabled) return;
-      if (isSynth) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        if (!synthCtx) synthCtx = new AC();
-        if (synthCtx.state === "suspended") await synthCtx.resume();
-        clearInterval(synthTimer);
-        updateButton(true);
-        pluckNote(HARP_NOTES[synthStep++ % HARP_NOTES.length]);
-        synthTimer = setInterval(() => {
-          if (!document.hidden && isPlaying) {
-            pluckNote(HARP_NOTES[synthStep++ % HARP_NOTES.length]);
-          }
-        }, 680);
-        if (showNotice) {
-          showToast(musicConfig.judul ? `♪ ${musicConfig.judul}` : "♪ Musik latar diputar");
-        }
-        return;
-      }
-
-      audio.volume = 0;
-      await audio.play();
-      updateButton(true);
-      fadeVolume(AUDIO_TARGET_VOL, 1000);
-      if (showNotice) {
-        showToast(musicConfig.judul ? `♪ ${musicConfig.judul}` : "♪ Musik latar diputar");
-      }
-    }
-
-    function pauseAudio() {
-      if (isSynth) {
-        clearInterval(synthTimer);
-        synthTimer = null;
-        updateButton(false);
-        return;
-      }
+    audio.addEventListener("error", () => {
+      enabled = false;
+      btn.hidden = true;
       updateButton(false);
-      fadeVolume(0, 450).then(() => audio.pause());
-    }
-
-    if (!isSynth) {
-      audio.addEventListener("error", () => {
-        enabled = false;
-        btn.hidden = true;
-        updateButton(false);
-      });
-    }
+    });
 
     btn.addEventListener("click", () => {
       if (!enabled) return;
-      if (!isPlaying) {
-        playAudio(true).catch(() => updateButton(false));
+      if (audio.paused) {
+        audio.volume = 0;
+        audio.play()
+          .then(() => {
+            updateButton(true);
+            fadeVolume(AUDIO_TARGET_VOL, 900);
+            showToast(musicConfig.judul ? `♪ ${musicConfig.judul}` : "♪ Musik latar diputar");
+          })
+          .catch(() => updateButton(false));
       } else {
-        pauseAudio();
+        updateButton(false);
+        fadeVolume(0, 450).then(() => audio.pause());
       }
     });
 
@@ -576,7 +494,16 @@
       startFromGesture() {
         if (!enabled) return;
         btn.hidden = false;
-        playAudio(true).catch(() => updateButton(false));
+        audio.volume = 0;
+        audio.play()
+          .then(() => {
+            updateButton(true);
+            fadeVolume(AUDIO_TARGET_VOL, 1200);
+            showToast(musicConfig.judul ? `♪ ${musicConfig.judul}` : "♪ Musik latar diputar");
+          })
+          .catch(() => {
+            updateButton(false);
+          });
       },
       revealControlOnly() {
         if (!enabled) return;
